@@ -253,23 +253,6 @@ class CheckoutView extends GetView<CheckoutController> {
               ),
               const SizedBox(height: 24),
 
-              TextFormField(
-                controller: controller.couponController,
-                decoration: const InputDecoration(
-                  labelText: 'Kupon',
-                  hintText: 'SANBERCODE',
-                  prefixIcon: Icon(Icons.airplane_ticket),
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              ElevatedButton(
-                onPressed: () =>
-                    controller.applyCoupon(controller.couponController.text),
-                child: const Text('Gunakan Kupon'),
-              ),
-
               const SizedBox(height: 24),
 
               // Ringkasan Biaya Belanja
@@ -316,12 +299,7 @@ class CheckoutView extends GetView<CheckoutController> {
                         controller.formattedCourierFee,
                         isDark,
                       ),
-                      _buildPriceRow(
-                        'Potongan Promo Kupon',
-                        'Rp ${controller.discountAmount.value.toString()}',
-                        isDark,
-                        isDiscount: true,
-                      ),
+
                       const Divider(height: 20),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
