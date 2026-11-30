@@ -183,8 +183,11 @@ class CheckoutController extends GetxController {
         }
       }
 
-      // Konversi item keranjang ke OrderItemModel
-      final orderItems = cart.items.map((cartItem) {
+      // Konversi item keranjang yang dipilih ke OrderItemModel
+      final itemsToCheckout = cart.selectedItems.isNotEmpty
+          ? cart.selectedItems
+          : cart.items;
+      final orderItems = itemsToCheckout.map((cartItem) {
         return OrderItemModel(
           productId: cartItem.product.id,
           name: cartItem.product.name,
@@ -233,8 +236,12 @@ class CheckoutController extends GetxController {
         // Fallback aman jika berjalan dalam unit testing lokal tanpa Firebase App
       }
 
-      // Kosongkan keranjang belanja
-      await cart.clearCartAsync();
+      // Kosongkan hanya item yang di-checkout dari keranjang belanja
+      if (cart.selectedItems.isNotEmpty) {
+        await cart.removeSelectedItemsAsync();
+      } else {
+        await cart.clearCartAsync();
+      }
       return true;
     } finally {
       isLoading.value = false;
